@@ -1,0 +1,235 @@
+q1
+
+class Vehicle {
+    String brand;
+
+    Vehicle(String brand) {
+        this.brand = brand;
+    }
+
+    public String getSpecs() {
+        return "Brand: " + brand;
+    }
+}
+
+class Car extends Vehicle {
+    int numDoors;
+
+    Car(String brand, int numDoors) {
+        super(brand);
+        this.numDoors = numDoors;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+
+        if (!(o instanceof Car)) {
+            return false;
+        }
+
+        Car car = (Car) o;
+
+        return brand.equals(car.brand)
+                && numDoors == car.numDoors;
+    }
+
+    @Override
+    public String getSpecs() {
+        return super.getSpecs()
+                + ", Number of doors: " + numDoors;
+    }
+}
+
+class Bicycle extends Vehicle {
+    boolean hasBasket;
+
+    Bicycle(String brand, boolean hasBasket) {
+        super(brand);
+        this.hasBasket = hasBasket;
+    }
+
+    @Override
+    public String getSpecs() {
+        return super.getSpecs()
+                + ", Has basket: " + hasBasket;
+    }
+}
+
+public class Main {
+
+    public static void inspectVehicle(Vehicle v) {
+
+        System.out.println(v.getSpecs());
+
+        if (v instanceof Car) {
+            Car car = (Car) v;
+            System.out.println("Car doors: " + car.numDoors);
+        }
+        else if (v instanceof Bicycle) {
+            Bicycle bicycle = (Bicycle) v;
+            System.out.println("Has basket: " + bicycle.hasBasket);
+        }
+        else {
+            System.out.println("Unknown vehicle type");
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Car car1 = new Car("Toyota", 4);
+        Car car2 = new Car("Toyota", 4);
+
+        Bicycle bicycle = new Bicycle("Giant", true);
+
+        System.out.println("Car 1:");
+        inspectVehicle(car1);
+
+        System.out.println("\nBicycle:");
+        inspectVehicle(bicycle);
+
+        System.out.println("\nComparing Cars:");
+
+        System.out.println("Using == : " + (car1 == car2));
+
+        System.out.println("Using equals(): " + car1.equals(car2));
+    }
+}
+---------------------------------------------------------------------------------------------------------
+q2
+
+class Employee {
+    String name;
+    int id;
+    double baseSalary;
+
+    Employee(String name, int id, double baseSalary) {
+        this.name = name;
+        this.id = id;
+        this.baseSalary = baseSalary;
+    }
+
+    public double calculatePay() {
+        return baseSalary;
+    }
+
+    public double calculatePay(double bonus) {
+        return baseSalary + bonus;
+    }
+
+    public String getDetails() {
+        return "Name: " + name +
+               "\nID: " + id +
+               "\nBase Salary: " + baseSalary;
+    }
+}
+
+class Manager extends Employee {
+    double bonus;
+    String department;
+
+    Manager(String name, int id, double baseSalary,
+            double bonus, String department) {
+        super(name, id, baseSalary);
+        this.bonus = bonus;
+        this.department = department;
+    }
+
+    @Override
+    public double calculatePay() {
+        return baseSalary + bonus;
+    }
+
+    public String getDepartment() {
+        return department;
+    }
+
+    @Override
+    public String getDetails() {
+        return super.getDetails() +
+               "\nBonus: " + bonus +
+               "\nDepartment: " + department;
+    }
+}
+
+class Developer extends Employee {
+    String programmingLanguage;
+
+    Developer(String name, int id, double baseSalary,
+              String programmingLanguage) {
+        super(name, id, baseSalary);
+        this.programmingLanguage = programmingLanguage;
+    }
+
+    @Override
+    public double calculatePay() {
+        return baseSalary * 1.10;
+    }
+
+    public String getProgrammingLanguage() {
+        return programmingLanguage;
+    }
+
+    @Override
+    public String getDetails() {
+        return super.getDetails() +
+               "\nProgramming Language: " + programmingLanguage;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+
+        if (!(o instanceof Developer)) {
+            return false;
+        }
+
+        Developer d = (Developer) o;
+
+        return programmingLanguage.equals(d.programmingLanguage)
+                && baseSalary == d.baseSalary;
+    }
+}
+
+public class Main {
+    public static void processEmployee(Employee emp) {
+        System.out.println(emp.getDetails());
+        System.out.println("Calculated Pay: " + emp.calculatePay());
+        if (emp instanceof Manager) {
+            Manager m = (Manager) emp;
+            System.out.println("Department: " + m.getDepartment());
+        }
+        else if (emp instanceof Developer) {
+            Developer d = (Developer) emp;
+            System.out.println("Programming Language: "
+                    + d.getProgrammingLanguage());
+        }
+        else {
+            System.out.println("Employee Type: General Employee");
+        }
+        System.out.println("------------------------");
+    }
+    public static void main(String[] args) {
+        Manager managerObj = new Manager(
+                "Ahmed", 101, 10000, 2000, "IT"
+        );
+        Developer devObj = new Developer(
+                "Ali", 102, 8000, "Java"
+        );
+        Developer devObj2 = new Developer(
+                "Ali", 102, 8000, "Java"
+        );
+        System.out.println("MANAGER DETAILS");
+        processEmployee(managerObj);
+        System.out.println("DEVELOPER DETAILS");
+        processEmployee(devObj);
+        System.out.println("COMPARING DEVELOPERS");
+        System.out.println("Using == : " + (devObj == devObj2));
+        System.out.println("Using equals(): "
+                + devObj.equals(devObj2));
+    }
+}
