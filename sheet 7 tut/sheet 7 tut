@@ -1,0 +1,55 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+package javaapplication58;
+
+/**
+ *
+ * @author STUDENT
+ */
+import java.util.Scanner;
+class Book {
+    private String title ;
+    private String author;
+    private double price ;
+    public Book(){
+        title = "unknown" ;
+        author= "unknown" ;
+        price = 0 ;
+        
+    }
+    public Book( String t , String a , double p )
+    {
+        title = t ;
+        author= a ;
+        price = p ;
+    }
+    public void applyDiscount( double percentage )
+    {
+        price -= price * percentage / 100 ;
+        
+    }
+    public boolean isExpensive(){
+        return price > 500 ;
+    }
+    public String getTitle()
+    {
+        return title ;
+    }
+    public String getAuthor()
+    {
+        return author;
+    }
+    public double getprice()
+    {
+        return price ;
+    }
+}
+public class JavaApplication58 {
+
+    /**
+     *
+     
