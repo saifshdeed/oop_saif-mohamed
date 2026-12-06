@@ -1,0 +1,39 @@
+public class Main {
+
+    public static double cylinderVolume(double dValue, double hValue) {
+
+        double r = dValue / 2;
+
+        double volume = Math.PI * r * r * hValue;
+
+        return volume;
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println(cylinderVolume(4, 5));
+    }
+}
+---------------------------------------------------------
+public class Main {
+
+    public static String extractDomain(String email) {
+
+        email = email.trim();
+
+        int index = email.indexOf('@');
+
+        if (index == -1) {
+            return "Invalid Email";
+        }
+
+        String domain = email.substring(index + 1);
+
+        return domain.toLowerCase();
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println(extractDomain("  202520@fue.edu  "));
+    }
+}
