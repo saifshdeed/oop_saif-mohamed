@@ -1,0 +1,101 @@
+import java.util.Scanner;
+
+class CashRegister {
+
+    private int itemCount;
+    private double totalPrice;
+
+    public CashRegister() {
+        itemCount = 0;
+        totalPrice = 0;
+    }
+
+    public CashRegister(int count, double total) {
+        itemCount = count;
+        totalPrice = total;
+    }
+
+    public void addItem(double price) {
+        itemCount++;
+        totalPrice += price;
+    }
+
+    public void clear() {
+        itemCount = 0;
+        totalPrice = 0;
+    }
+
+    public int getItemCount() {
+        return itemCount;
+    }
+
+    public double getTotalPrice() {
+        return totalPrice;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner in = new Scanner(System.in);
+
+        CashRegister cash = new CashRegister();
+
+        System.out.print("Item 1: ");
+        double p1 = in.nextDouble();
+
+        System.out.print("Item 2: ");
+        double p2 = in.nextDouble();
+
+        cash.addItem(p1);
+        cash.addItem(p2);
+
+        System.out.println("Count is " +
+        ---------------------------------------------------------------
+        class Rectangle {
+
+    private double width;
+    private double length;
+
+    public Rectangle() {
+        width = 1;
+        length = 1;
+    }
+
+    public Rectangle(double w, double l) {
+        width = w;
+        length = l;
+    }
+
+    public double getArea() {
+        return width * length;
+    }
+
+    public double getPerimeter() {
+        return 2 * (width + length);
+    }
+
+    public double getWidth() {
+        return width;
+    }
+
+    public double getLength() {
+        return length;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Rectangle r1 = new Rectangle();
+        Rectangle r2 = new Rectangle(10, 5);
+
+        System.out.println("Results of the first object");
+        System.out.println("The length = " + r1.getLength());
+        System.out.println("The width = " + r1.getWidth());
+        System.out.println("Area = " + r1.getArea());
+        System.out.println("Perimeter = " + r1.getPerimeter());
+
+        System.out.println();
+
+        System.out.println("Results o
