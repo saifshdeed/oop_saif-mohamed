@@ -1,0 +1,113 @@
+Q1
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+public class Student {
+    private int studentId;
+    private String studentName;
+
+    private static int studentCount = 0;
+
+    public Student(int studentId, String studentName) {
+        this.studentId = studentId;
+        this.studentName = studentName;
+        studentCount++;
+    }
+
+    public int getStudentId() {
+        return studentId;
+    }
+
+    public String getStudentName() {
+        return studentName;
+    }
+
+    public static int getStudentCount() {
+        return studentCount;
+    }
+
+    public void displayInfo() {
+        System.out.println("Student ID: " + studentId + ", Name: " + studentName);
+    }
+
+    public static void main(String[] args) {
+        Student s1 = new Student(1001, "Layla Hassan");
+        Student s2 = new Student(1002, "Omar Mansour");
+        Student s3 = new Student(1003, "Nadia El-Sayed");
+        Student s4 = new Student(1004, "Tariq Ibrahim");
+
+        s1.displayInfo();
+        s2.displayInfo();
+        s3.displayInfo();
+        s4.displayInfo();
+
+        System.out.println("Total Students: " + Student.getStudentCount());
+    }
+}
+----------------------------------------------------------------------------------------
+Q2
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+abstract class Shape {
+    private String color;
+
+    public Shape(String color) {
+        this.color = color;
+    }
+
+    public String getColor() {
+        return color;
+    }
+
+    public abstract double calculateArea();
+
+    public void displayInfo() {
+        System.out.println("Color: " + color + ", Area: " + calculateArea());
+    }
+}
+
+class Circle extends Shape {
+    private double radius;
+
+    public Circle(String color, double radius) {
+        super(color);
+        this.radius = radius;
+    }
+
+    @Override
+    public double calculateArea() {
+        return Math.PI * radius * radius;
+    }
+}
+
+class Rectangle extends Shape {
+    private double width;
+    private double height;
+
+    public Rectangle(String color, double width, double height) {
+        super(color);
+        this.width = width;
+        this.height = height;
+    }
+
+    @Override
+    public double calculateArea() {
+        return width * height;
+    }
+}
+public class ShapeDemo {
+    public static void main(String[] args) {
+        Shape[] shapes = new Shape[2];
+        shapes[0] = new Circle("Red", 5.0);
+        shapes[1] = new Rectangle("Blue", 4.0, 6.0);
+        for (Shape shape : shapes) {
+            shape.displayInfo();
+        }
+    }
+}
